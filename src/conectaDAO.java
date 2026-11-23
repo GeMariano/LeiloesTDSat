@@ -22,7 +22,10 @@ public class conectaDAO {
         
         try {
         
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=");
+            String senha = System.getenv("LEILOES_DB_PASSWORD");
+conn = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/uc11?useSSL=false", "root", senha
+);
             
         } catch (SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
