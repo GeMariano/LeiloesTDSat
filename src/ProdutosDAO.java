@@ -84,15 +84,22 @@ public class ProdutosDAO {
     public void venderProduto(int id) {
 
       conn = new conectaDAO().connectDB();  
-      String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+      String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status <> 'Vendido'";
       
       try {
           
       
       prep = conn.prepareStatement(sql);
       prep.setInt(1, id);
-      prep.executeUpdate();
-      prep.close();
+      int linhasAfetadas = prep.executeUpdate();
+      
+      if (linhasAfetadas > 0) {
+    JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+} else {
+    JOptionPane.showMessageDialog(null, "Produto ja vendido ou nao encontrado!");
+}
+      
+      prep.close();     
       conn.close();
       
   }
@@ -101,7 +108,7 @@ public class ProdutosDAO {
 }
 }
     
- public ArrayList<ProdutosDTO> listarVendas() {
+ public ArrayList<ProdutosDTO> listarProdutosVendidos() {
 
      ArrayList<ProdutosDTO> listaVendas = new ArrayList<>();
      conn = new conectaDAO().connectDB();

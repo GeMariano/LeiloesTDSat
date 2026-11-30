@@ -21,7 +21,7 @@ private void carregarVendas() {
    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tabelaVendas.getModel();
    modelo.setRowCount(0);
    ProdutosDAO dao = new ProdutosDAO();
-   java.util.ArrayList<ProdutosDTO> vendas = dao.listarVendas();
+   java.util.ArrayList<ProdutosDTO> vendas = dao.listarProdutosVendidos();
    
    for (ProdutosDTO produto : vendas) {
 
