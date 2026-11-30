@@ -101,7 +101,7 @@ public class ProdutosDAO {
 }
 }
     
- public ArrayList<ProdutosDTO> listarVendas() {
+ public ArrayList<ProdutosDTO> listarProdutosVendidos() {
 
      ArrayList<ProdutosDTO> listaVendas = new ArrayList<>();
      conn = new conectaDAO().connectDB();
